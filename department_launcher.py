@@ -1,3 +1,4 @@
+import os
 import csv
 import re
 import subprocess
@@ -11,15 +12,16 @@ from openpyxl import load_workbook
 
 
 PROJECT = Path(__file__).resolve().parent
-CONFIG = PROJECT / ("depts_config.csv" if sys.platform == "win32" else "depts_config_mac_test.csv")
+DATA = Path(os.environ.get("DEPARTMENT_SYNC_HOME", PROJECT))
+CONFIG = DATA / "depts_config.csv"
+
+
 def load_department():
     if not CONFIG.is_file():
         return None
     with CONFIG.open(newline="", encoding="utf-8-sig") as config_file:
         rows = list(csv.DictReader(config_file))
-    if sys.platform == "win32":
-        return rows[0] if len(rows) == 1 else None
-    return next((row for row in rows if row["dept"] == "Philosophy"), None)
+    return rows[0] if len(rows) == 1 else None
 
 
 def department_ready():
@@ -72,7 +74,7 @@ def choose_template():
                 raise ValueError("Choose a template with the General Purpose Revenues-Expenses sheet.")
         finally:
             template_book.close()
-        output_folder = PROJECT / "reviews" / name
+        output_folder = DATA / "reviews" / name
         output_folder.mkdir(parents=True, exist_ok=True)
         current_crosswalk = (
             PROJECT / department["crosswalk"]
@@ -141,9 +143,6 @@ def open_final_workbook():
 def prepare_new_review():
     global active_review, last_review_version
     if not department_ready():
-        if sys.platform != "win32":
-            messagebox.showerror("Setup missing", f"Check the files in {CONFIG.name}.", parent=root)
-            return
         if not choose_template():
             return
 
@@ -387,10 +386,8 @@ prepare_button.pack(padx=16, pady=16)
 back_button = tk.Button(root, text="Back", state="disabled", command=prepare_new_review)
 back_button.pack(padx=16, pady=(0, 12))
 
-setup_button = None
-if sys.platform == "win32":
-    setup_button = tk.Button(root, text="Choose template…", command=choose_template)
-    setup_button.pack(padx=16, pady=(0, 12))
+setup_button = tk.Button(root, text="Choose template…", command=choose_template)
+setup_button.pack(padx=16, pady=(0, 12))
 
 tk.Label(root, textvariable=status, wraplength=360).pack(
     padx=16, pady=(0, 16)

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+depts_config*.csv
+depts_config*.tmp
+reviews/
+.DS_Store
+build/
+*.egg-info/
+.uv-cache/

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "department-sync"
+version = "1.0.0"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.scripts]
+department-sync = "department_sync:main"
+
+[tool.setuptools]
+py-modules = ["department_sync", "department_launcher", "expand_planning_template", "run_college", "save_planning_workbook", "sync_actuals"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}

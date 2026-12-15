@@ -7,3 +7,8 @@ reviews/
 build/
 *.egg-info/
 .uv-cache/
+
+# GitHub downloads
+/Automation-agent-main/
+/main.tar.gz
+/main.zip

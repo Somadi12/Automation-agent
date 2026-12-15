@@ -1,22 +1,20 @@
 # Department Sync
 
-With Git installed and access to the repository, open macOS Terminal or Windows PowerShell in a writable folder. Run this line once to download and launch the app.
+Run the command for your computer from any folder. Use it again to reopen the app. No Git, Python, uv or manual download is required.
 
+**Windows PowerShell**
+
+```powershell
+irm https://raw.githubusercontent.com/Somadi12/Automation-agent/main/w.ps1 | iex
 ```
-git clone https://github.com/Somadi12/Automation-agent && ./Automation-agent/run.cmd
+
+**macOS Terminal**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Somadi12/Automation-agent/main/m.sh | sh
 ```
 
-In Windows PowerShell 5.1, run the two commands separately because it does not support `&&`.
-
-To reopen from the same parent folder, run `./Automation-agent/run.cmd`.
-
-The first launch downloads uv, verifies its checksum and installs Python and the dependencies automatically. Add `--check` to test imports without opening the window.
-
-If uv and Git are already installed, you can also run directly from Git without a local checkout.
-
-```
-uvx git+https://github.com/Somadi12/Automation-agent
-```
+These commands execute code from the repository's current main branch. Only run them if you trust the repository. They require public access and an internet connection. Each launch downloads a temporary copy of the app. The launcher caches uv, Python and dependencies between runs.
 
 Settings and reviews are in the Department Sync folder under your home directory.
 

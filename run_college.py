@@ -296,7 +296,7 @@ def main():
             if ov_path and Path(ov_path).exists():
                 ov_args = ["--overrides", ov_path]
             r = subprocess.run(
-                [sys.executable, "sync_actuals.py",
+                [sys.executable, str(Path(__file__).resolve().with_name("sync_actuals.py")),
                  "--workbook", str(wb), "--crosswalk", d["crosswalk"],
                  "--data-dir", str(cache), "--fiscal-year", args.fiscal_year,
                  *output_args,
